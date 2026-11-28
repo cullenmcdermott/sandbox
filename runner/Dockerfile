@@ -39,7 +39,7 @@ RUN npm prune --omit=dev
 # No GOOS/GOARCH juggling: Depot builds each platform on a native builder, so
 # the plain build already produces the target arch. CGO_ENABLED=0 keeps it a
 # static binary independent of the runtime stage's glibc.
-FROM golang:1.26-bookworm@sha256:e8c859f5632dcfde7b32d2012b4351728f6437930887c2f6a91ea242459e5514 AS statusline
+FROM golang:1.27-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS statusline
 WORKDIR /src
 COPY statusline/ ./
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/sandbox-user-statusline .
